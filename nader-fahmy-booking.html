@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حجز Nader Fahmy Photography</title>
+<meta name="claude:search" content="Arabic wedding photography booking form for Nader Fahmy Photography. Pick a package or services, enter name and wedding date, and see total, 50% deposit and balance, then send the summary.">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbf8f3;--fg:#1d2b30;--teal:#13545f;--on:#fff;--copper:#a8642c;--line:#d9d2c6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1c20;--fg:#eee9e0;--teal:#7cc2cb;--on:#0f1c20;--copper:#dc9a62;--line:#31464c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1c20;--fg:#eee9e0;--teal:#7cc2cb;--on:#0f1c20;--copper:#dc9a62;--line:#31464c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Alexandria,Tahoma,sans-serif;line-height:1.6}
+main{max-width:30rem;margin:auto;padding:1.25rem}
+h1{color:var(--teal);font-size:1.4rem;text-align:center;margin:0 0 1rem;border-bottom:2px solid var(--copper);padding-bottom:.75rem}
+h2{font-size:1rem;color:var(--copper);margin:1.5rem 0 .25rem}
+input[type=text],input[type=date],input[type=number]{width:100%;padding:.6rem;margin:.25rem 0 .5rem;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit;font:inherit}
+label.opt{display:flex;gap:.6rem;align-items:center;padding:.65rem 0;border-bottom:1px solid var(--line)}
+label.opt span{flex:1}
+input[type=checkbox],input[type=radio]{width:1.3rem;height:1.3rem;accent-color:var(--teal)}
+small{display:block;opacity:.75}
+select{flex:1;min-width:0;padding:.6rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit}
+#sum{border:2px solid var(--teal);border-radius:10px;padding:1rem;margin-top:1.5rem}
+.row{display:flex;justify-content:space-between;gap:1rem}
+.rest{color:var(--copper);font-weight:700}
+button{width:100%;padding:.8rem;margin-top:.6rem;border:1px solid var(--teal);border-radius:8px;font:inherit;font-weight:700;background:var(--teal);color:var(--on)}
+button.alt{background:transparent;color:var(--teal)}
+</style>
+</head>
+<body>
+<main>
+<h1>Nader Fahmy Photography</h1>
+<label>اسم العريس / العروسة<input type="text" id="name"></label>
+<div>تاريخ المناسبة<div style="display:flex;gap:.5rem;margin:.25rem 0 .5rem"><select id="d" aria-label="اليوم"><option value="">اليوم</option></select><select id="m" aria-label="الشهر"><option value="">الشهر</option></select><select id="y" aria-label="السنة"><option value="">السنة</option></select></div></div>
+
+<h2>الباكيدجات</h2>
+<div id="packs"></div>
+<h2>أو اختار خدمات منفصلة</h2>
+<div id="servs"></div>
+<div id="extraBox" hidden><label>ساعات زيادة على كتب الكتاب (400 ج للساعة)<input type="number" id="extra" min="0" value="0"></label></div>
+<h2>إضافات Extra</h2>
+<div id="xtra"></div>
+<small>يوم التصوير بينتهي 11 مساءً، وأي ساعة بعدها بـ600 ج. الأماكن البعيدة عليها مصاريف انتقال.</small>
+
+<section id="sum" aria-live="polite"></section>
+<p><b>دفع العربون:</b> إنستاباي أو محفظة إلكترونية على الرقم <b dir="ltr" style="user-select:all">01279888137</b></p>
+<p><b>ملحوظة:</b> استلام الصور خلال 30 يوم.</p>
+<button id="send">ابعت الحجز على واتساب</button>
+<button id="copy" class="alt">انسخ الملخص</button>
+<small id="msg" role="status"></small>
+</main>
+<script>
+const S={s:["فوتو سيشن",3000],c:["كنيسة",2000],p:["الفرح (Party)",3000],k:["كتب كتاب",2000]};
+const P=[["A","سيشن + كنيسة أو كتب كتاب + فرح",6000,["s","c","p"]],["B","سيشن + فرح",5000,["s","p"]],["C","سيشن + كنيسة أو كتب كتاب (3 ساعات)",4000,["s","c"]]];
+const $=id=>document.getElementById(id),on=k=>$("c_"+k).checked,money=n=>n.toLocaleString("en-US")+" ج";
+$("packs").innerHTML=P.map(p=>`<label class="opt"><input type="checkbox" name="pk" value="${p[0]}"><span>Package ${p[0]}<small>${p[1]}</small></span><b>${money(p[2])}</b></label>`).join("");
+$("servs").innerHTML=Object.entries(S).map(([k,v])=>`<label class="opt"><input type="checkbox" id="c_${k}"><span>${v[0]}${k==="k"?"<small>تصوير ساعة واحدة، والساعة الزيادة 400 ج</small>":""}</span><b>${money(v[1])}</b></label>`).join("");
+const X={al:["الألبوم",1500],t1:["تابلوه 30×40",500],t2:["تابلوه 40×50",650],pr:["برومو فيديو (Full day)",6000],ph:["مصور إضافي",4000],md:["Media coverage (Full day)",3500]};
+$("xtra").innerHTML=Object.entries(X).map(([k,v])=>`<label class="opt"><input type="checkbox" id="c_${k}"><span>${v[0]}</span><b>${money(v[1])}</b></label>`).join("");
+let text="",total=0;
+const M="يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر".split(" ");
+for(let i=1;i<=31;i++)$("d").add(new Option(i,i));
+M.forEach((n,i)=>$("m").add(new Option(n,i+1)));
+const now=new Date();
+for(let i=0;i<4;i++){const y=now.getFullYear()+i;$("y").add(new Option(y,y))}
+function dt(){
+  const d=+$("d").value,m=+$("m").value,y=+$("y").value;
+  if(!d||!m||!y)return "";
+  const x=new Date(y,m-1,d);
+  return x.getDate()===d&&x>=new Date(now.getFullYear(),now.getMonth(),now.getDate())?d+" "+M[m-1]+" "+y:"";
+}
+function calc(){
+  const c=document.querySelector("[name=pk]:checked"),pk=c?P.find(p=>p[0]===c.value):null;
+  const items=Object.keys(S).filter(on),adds=Object.keys(X).filter(on);
+  $("extraBox").hidden=!on("k");
+  const ex=on("k")?Math.max(0,Math.floor(+$("extra").value||0)):0;
+  total=(pk?pk[2]:0)+items.reduce((t,k)=>t+S[k][1],0)+adds.reduce((t,k)=>t+X[k][1],0)+ex*400;
+  const dep=total/2;
+  const choice=[...(pk?["Package "+pk[0]+" ("+pk[1]+")"]:[]),...items.map(k=>S[k][0]+(k==="k"?` (ساعة${ex?" + "+ex+" زيادة":""})`:"")),...adds.map(k=>X[k][0])].join(" + ")||"لسه";
+  const rows=[["الاسم",$("name").value.trim()||"—"],["تاريخ المناسبة",dt()||"—"],["الاختيار",choice],["الإجمالي",money(total)],["العربون 50%",money(dep)],["باقي المبلغ يوم المناسبة",money(total-dep)]];
+  text="حجز Nader Fahmy Photography\n"+rows.map(r=>r.join(": ")).join("\n")+"\nدفع العربون: إنستاباي أو محفظة على 01279888137\nاستلام الصور خلال 30 يوم";
+  $("sum").replaceChildren(...rows.map((r,i)=>{const d=document.createElement("div");d.className="row"+(i===5?" rest":"");for(const t of r){const s=document.createElement("span");s.textContent=t;d.append(s)}return d}));
+}
+document.addEventListener("input",e=>{
+  if(e.target.name==="pk"&&e.target.checked)document.querySelectorAll("[name=pk]").forEach(x=>x.checked=x===e.target);
+  $("msg").textContent="";calc();
+});
+function ready(){
+  if($("name").value.trim()&&dt()&&total)return true;
+  $("msg").textContent="اكتب الاسم، واختار تاريخ صحيح لسه مجاش، وباكيدج أو خدمة.";return false;
+}
+$("send").onclick=()=>{if(ready())window.open("https://wa.me/201279888137?text="+encodeURIComponent(text),"_blank")};
+$("copy").onclick=async()=>{if(!ready())return;try{await navigator.clipboard.writeText(text);$("msg").textContent="اتنسخ"}catch(e){$("msg").textContent="النسخ مش متاح، علّم على الملخص وانسخه."}};
+calc();
+</script>
+</body>
+</html>
